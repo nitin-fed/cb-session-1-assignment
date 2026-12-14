@@ -29,4 +29,10 @@ htmlcov/
 .vscode/
 .idea/
 
+# uv lockfiles (generated)
+uv.lock
+
+# Local key material
 resources
+
+ 
