@@ -1,0 +1,7 @@
+Hi, your inputs are well structured, and the backend validation is strong. There are some issues, though, so please fix them and resubmit:
+1. The app can't generate a plan as cloned. The default model ID is incomplete, which is visible in the error on the first Generate.
+2. Longer plans are cut off partway and still shown as complete. The output limit and the reason a response finished both need attention.
+3. The prompt is too brief. It needs stricter rules for the number of days, equipment and injuries, and a fixed layout with sets, reps, rest and warm-ups.
+4. Text in the injuries box can change what the model produces, including a refusal or a poem. It should be treated only as user data.
+5. Groq errors reach the user as raw text, and empty replies appear as a blank plan or "None". Each failure needs its own friendly message.
+6. Some leftovers remain, such as the API title, project name and an empty file, and the README doesn't cover choosing a model.

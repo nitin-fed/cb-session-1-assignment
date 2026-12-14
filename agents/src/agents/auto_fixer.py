@@ -11,6 +11,11 @@ from langchain.agents import create_agent
 from .utils import llm, get_auto_fixer_tools
 
 
+task = """Fix this issue in server/app.py only:
+The default model ID is incomplete, so the first Generate fails.
+Use a complete model ID for GROQ_MODEL's default and keep all other behavior the same.
+Create a branch, make the minimal change, and open a PR that references the issue."""
+
 auto_fixer = create_agent(
     model=llm,
     tools=get_auto_fixer_tools(),
@@ -38,7 +43,7 @@ auto_fixer = create_agent(
 
 if __name__ == "__main__":
     result = auto_fixer.invoke(
-        {"messages": [{"role": "user", "content": "Add a CONTRIBUTING.md file to this repo with guidelines for contributors, and open a PR for it."}]}
+        {"messages": [{"role": "user", "content": {task}}]}
     )
     print(result["messages"][-1].content)
 

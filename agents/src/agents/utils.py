@@ -3,19 +3,23 @@
 Every agent file imports from here so the GitHub API wrapper and
 toolkit are created exactly once.
 """
-
+import os
 from typing import List
 
 from dotenv import load_dotenv
 from langchain_community.agent_toolkits.github.toolkit import GitHubToolkit
 from langchain_community.utilities.github import GitHubAPIWrapper
-from langchain_core.tools import Tool
-from langchain_groq import ChatGroq
+from langchain_core.tools import Tool, tool
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()
 
+GROQ_MODEL = os.getenv("GROQ_MODEL")
+GOOGLE_GEMINI_MODEL=os.getenv('GOOGLE_GEMINI_MODEL')
+
 # ── Shared resources (created once, imported everywhere) ───────────
-llm = ChatGroq(model="openai/gpt-oss-120b")
+# llm = ChatGroq(model=GOOGLE_GEMINI_MODEL)
+llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 github = GitHubAPIWrapper() # Wrapper provided by langchain community
 toolkit = GitHubToolkit.from_github_api_wrapper(github, include_release_tools=True)
 
@@ -54,7 +58,20 @@ def _rename_tool(tool: Tool) -> Tool:
     return tool
 
 
-all_tools: List[Tool] = [_rename_tool(t) for t in toolkit.get_tools()]
+@tool
+def delete_merged_branch(branch: str) -> str:
+    """Delete a remote branch, but only if a pull request from it was merged. Never deletes main."""
+    if branch in ("main", "master"):
+        return "Refusing to delete the default branch."
+    repo = github.github_repo_instance
+    pulls = list(repo.get_pulls(state="closed", head=f"{repo.owner.login}:{branch}"))
+    if not any(pr.merged for pr in pulls):
+        return f"Not deleted: no merged pull request found for '{branch}'."
+    repo.get_git_ref(f"heads/{branch}").delete()
+    return f"Deleted merged branch '{branch}'."
+
+
+all_tools: List[Tool] = [_rename_tool(t) for t in toolkit.get_tools()] + [delete_merged_branch]
 
 
 # ── Tool-filtering helpers ─────────────────────────────────────────
@@ -114,4 +131,5 @@ def get_auto_fixer_tools() -> List[Tool]:
         "update_file",
         "delete_file",
         "create_pull_request",
+        "delete_merged_branch",
     ])
