@@ -3,7 +3,7 @@
 Inspects merged PRs, release tags, and issue references to produce
 structured changelogs with features, fixes, and breaking changes.
 
-Run standalone:  python -m src.agents.changelog_generator
+Run standalone:  python -m agents.changelog_generator
 """
 
 from langchain.agents import create_agent

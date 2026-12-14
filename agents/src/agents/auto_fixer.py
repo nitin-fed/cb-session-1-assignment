@@ -4,13 +4,12 @@ Given a task or issue description, this agent navigates the codebase,
 creates a fix branch, writes or updates files, and opens a pull request
 with the changes — like Claude's GitHub agent.
 
-Run standalone:  python -m src.agents.auto_fixer
+Run standalone:  python -m agents.auto_fixer
 """
 
 from langchain.agents import create_agent
-from utils import llm, get_auto_fixer_tools
+from .utils import llm, get_auto_fixer_tools
 
-# from .utils import llm, get_auto_fixer_tools
 
 auto_fixer = create_agent(
     model=llm,
