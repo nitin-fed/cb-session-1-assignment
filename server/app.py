@@ -50,7 +50,7 @@ def get_workout_plan(
 
     try:
         completion = client.chat.completions.create(
-            model=os.getenv("GROQ_MODEL", "gpt-oss-20b"),
+            model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
             messages=[
                 {
                     "role": "system",
