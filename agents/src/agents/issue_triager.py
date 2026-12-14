@@ -4,7 +4,7 @@ Reads an issue, searches the codebase to identify affected files and
 root cause, then posts a triage comment with severity, affected area,
 and suggested next steps.
 
-Run standalone:  python -m src.agents.issue_triager
+Run standalone:  python -m agents.issue_triager
 """
 
 from langchain.agents import create_agent

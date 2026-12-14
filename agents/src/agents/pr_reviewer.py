@@ -4,7 +4,7 @@ Reads the diff, examines changed files, checks surrounding code for
 context, and posts a detailed review comment covering bugs, style
 issues, and improvement suggestions.
 
-Run standalone:  python -m src.agents.pr_reviewer
+Run standalone:  python -m agents.pr_reviewer
 """
 
 from langchain.agents import create_agent
@@ -31,6 +31,8 @@ pr_reviewer = create_agent(
         "- **Style**: Naming, readability, code organization issues\n"
         "- **Suggestions**: Concrete improvements with code examples\n"
         "- **Verdict**: Approve, Request Changes, or Needs Discussion\n\n"
+        "Ignore generated lockfiles such as uv.lock: do not read, review, or "
+        "comment on them, and do not count them in the summary.\n\n"
         "Be constructive and specific. Reference file names and line context. "
         "Always include the full review in your final message."
     ),
