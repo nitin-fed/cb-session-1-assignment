@@ -59,8 +59,13 @@ if submitted:
             detail = response.text
         st.error(f"API error ({response.status_code}): {detail}")
     else:
+        data = response.json()
         st.subheader("Your weekly plan")
-        st.markdown(response.json()["plan"])
+        st.markdown(data["plan"])
+        if data.get("finish_reason") == "length":
+            st.warning("⚠️ The workout plan was cut off because it reached the maximum token output limit. Please consider requesting fewer days or a simpler plan.")
+        elif data.get("finish_reason") and data.get("finish_reason") != "stop":
+            st.warning(f"⚠️ Note: The plan generation finished due to: {data.get('finish_reason')}")
         if "limitations" in params:
             st.caption(
                 "Disclaimer: This plan is not medical advice. Please consult a doctor "
