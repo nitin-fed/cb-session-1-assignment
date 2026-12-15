@@ -37,9 +37,6 @@ if submitted:
         st.stop()
 
     sanitized_limitations = limitations.strip() if limitations else ""
-    # Treat limitations strictly as user data by enclosing it in clear data delimiters and wrapping system instruction context
-    if sanitized_limitations:
-        sanitized_limitations = f"[USER INJURIES/LIMITATIONS DATA: {sanitized_limitations}]"
 
     params = {
         "goal": goal,
