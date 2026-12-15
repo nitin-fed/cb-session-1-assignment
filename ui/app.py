@@ -59,17 +59,30 @@ if submitted:
             detail = response.json().get("detail", response.text)
         except ValueError:
             detail = response.text
-        st.error(f"API error ({response.status_code}): {detail}")
+        
+        if "Groq" in detail or "groq" in detail or "rate_limit" in detail or "rate limit" in detail or response.status_code == 429:
+            friendly_msg = "⚠️ The AI service is currently experiencing high demand or rate limits. Please wait a moment and try again."
+        elif response.status_code >= 500:
+            friendly_msg = "⚠️ We encountered a temporary server error while generating your workout plan. Please try again later."
+        else:
+            friendly_msg = f"⚠️ Unable to generate your workout plan: {detail}"
+        
+        st.error(friendly_msg)
     else:
         data = response.json()
-        st.subheader("Your weekly plan")
-        st.markdown(data["plan"])
-        if data.get("finish_reason") == "length":
-            st.warning("⚠️ The workout plan was cut off because it reached the maximum token output limit. Please consider requesting fewer days or a simpler plan.")
-        elif data.get("finish_reason") and data.get("finish_reason") != "stop":
-            st.warning(f"⚠️ Note: The plan generation finished due to: {data.get('finish_reason')}")
-        if "limitations" in params:
-            st.caption(
-                "Disclaimer: This plan is not medical advice. Please consult a doctor "
-                "or physical therapist before starting, especially with injuries."
-            )
+        plan = data.get("plan")
+        
+        if not plan or not plan.strip() or plan.strip().lower() == "none":
+            st.error("⚠️ The AI returned an empty response. Please try generating your plan again.")
+        else:
+            st.subheader("Your weekly plan")
+            st.markdown(plan)
+            if data.get("finish_reason") == "length":
+                st.warning("⚠️ The workout plan was cut off because it reached the maximum token output limit. Please consider requesting fewer days or a simpler plan.")
+            elif data.get("finish_reason") and data.get("finish_reason") != "stop":
+                st.warning(f"⚠️ Note: The plan generation finished due to: {data.get('finish_reason')}")
+            if "limitations" in params:
+                st.caption(
+                    "Disclaimer: This plan is not medical advice. Please consult a doctor "
+                    "or physical therapist before starting, especially with injuries."
+                )
