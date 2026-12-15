@@ -51,6 +51,7 @@ def get_workout_plan(
     try:
         completion = client.chat.completions.create(
             model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
+            max_tokens=2048,
             messages=[
                 {
                     "role": "system",
@@ -68,4 +69,8 @@ def get_workout_plan(
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"Groq request failed: {exc}")
 
-    return {"plan": completion.choices[0].message.content}
+    choice = completion.choices[0]
+    return {
+        "plan": choice.message.content,
+        "finish_reason": getattr(choice, "finish_reason", None)
+    }
