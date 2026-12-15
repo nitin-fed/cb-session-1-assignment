@@ -36,14 +36,19 @@ if submitted:
         st.warning("Please select at least one equipment option.")
         st.stop()
 
+    sanitized_limitations = limitations.strip() if limitations else ""
+    # Treat limitations strictly as user data by enclosing it in clear data delimiters and wrapping system instruction context
+    if sanitized_limitations:
+        sanitized_limitations = f"[USER INJURIES/LIMITATIONS DATA: {sanitized_limitations}]"
+
     params = {
         "goal": goal,
         "experience": experience,
         "days_per_week": days_per_week,
         "equipment": equipment,  # requests repeats the key for list values
     }
-    if limitations.strip():
-        params["limitations"] = limitations.strip()
+    if sanitized_limitations:
+        params["limitations"] = sanitized_limitations
 
     with st.spinner("Building your plan..."):
         try:
