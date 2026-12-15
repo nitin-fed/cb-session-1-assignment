@@ -11,16 +11,31 @@ from langchain.agents import create_agent
 from .utils import llm, get_auto_fixer_tools
 
 ##### Isses reported by code basics team 
-task = """Fix this issue in server/app.py only:
+issue1 = """Fix this issue in server/app.py only:
 The default model ID is incomplete, so the first Generate fails.
 Use a complete model ID for GROQ_MODEL's default and keep all other behavior the same.
 Create a branch, make the minimal change, and open a PR that references the issue."""
 
 
-task1 = """Fix this issue in server/app.py only:
+issue2 = """
+Fix this issue in UI folder only:
 Longer plans are cut off partway and still shown as complete. The output limit and the reason a response finished both need attention.
-Create a branch, make the minimal change, and open a PR that references the issue."""
+Create a branch, make the minimal change, and open a PR that references the issue.
+"""
 
+
+issue3 = """
+Fix this issue in UI folder only:
+The prompt is too brief. It needs stricter rules for the number of days, equipment and injuries, and a fixed layout with sets, reps, rest and warm-ups.
+Create a branch, make the minimal change, and open a PR that references the issue.
+"""
+
+
+issue4 = """
+Fix this issue in UI folder only:
+Text in the injuries box can change what the model produces, including a refusal or a poem. It should be treated only as user data.
+Create a branch, make the minimal change, and open a PR that references the issue.
+"""
 
 auto_fixer = create_agent(
     model=llm,
@@ -49,7 +64,7 @@ auto_fixer = create_agent(
 
 if __name__ == "__main__":
     result = auto_fixer.invoke(
-        {"messages": [{"role": "user", "content": {task1}}]}
+        {"messages": [{"role": "user", "content": issue4}]}
     )
     print(result["messages"][-1].content)
 

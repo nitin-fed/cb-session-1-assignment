@@ -47,7 +47,8 @@ def get_workout_plan(
         f"For each training day, you must follow a fixed layout including:\n"
         f"1. Warm-ups\n"
         f"2. Exercises with explicit sets, reps, and rest periods\n\n"
-        f"Ensure the plan is comprehensive, structured, and strictly adheres to all constraints."
+        f"Ensure the plan is comprehensive, structured, and strictly adheres to all constraints.\n"
+        f"Highlight the response area if user enter any injury"
     )
 
     try:
