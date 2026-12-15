@@ -38,14 +38,16 @@ def get_workout_plan(
     limitations_text = limitations.strip() if limitations else "None"
 
     prompt = (
-        f"Create a weekly workout plan with these details:\n"
+        f"Create a weekly workout plan with these exact details and strict rules:\n"
         f"- Fitness goal: {goal.value}\n"
         f"- Experience level: {experience.value}\n"
-        f"- Training days per week: {days_per_week}\n"
-        f"- Equipment available: {equipment_text}\n"
-        f"- Injuries or limitations: {limitations_text}\n\n"
-        f"Respect the limitations, use only the listed equipment, and list each "
-        f"training day with its exercises, sets, and reps."
+        f"- Training days per week: exactly {days_per_week} days (no more, no less)\n"
+        f"- Equipment available: strictly limited to [{equipment_text}]. Do not include any exercises requiring equipment outside of this list.\n"
+        f"- Injuries or limitations: {limitations_text}. Strictly avoid any exercises, movements, or stress on these injured or limited body parts.\n\n"
+        f"For each training day, you must follow a fixed layout including:\n"
+        f"1. Warm-ups\n"
+        f"2. Exercises with explicit sets, reps, and rest periods\n\n"
+        f"Ensure the plan is comprehensive, structured, and strictly adheres to all constraints."
     )
 
     try:
