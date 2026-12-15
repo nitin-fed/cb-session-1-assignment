@@ -1,73 +1,79 @@
 # Workout Plan Generator
 
-This project has two parts:
+This app makes a weekly workout plan for you. It has two parts:
 
-- **server**: the backend. It builds the workout plan.
-- **ui**: the web page you use in your browser.
+- **server**: builds the plan
+- **ui**: the web page you use
 
-The server must be running before you use the UI.
+## Before you start
 
-## What you need
+You need:
 
-- [uv](https://docs.astral.sh/uv/getting-started/installation/), a tool that installs Python and the project's packages for you
-- A Groq API key
+1. [uv](https://docs.astral.sh/uv/getting-started/installation/), a tool that installs Python for you
+2. A Groq API key from [console.groq.com](https://console.groq.com)
 
-## Setup (one time)
+## Step 1: Add your API key
 
-1. Create a file named `.env` in the `server` folder with your key:
+1. Open the `server` folder.
+2. Create a file named `.env`.
+3. Paste this line into it, using your key:
 
    ```
    GROQ_API_KEY=your-key-here
    ```
 
-2. Install the packages for each part:
+## Step 2: Install the packages
 
-   ```bash
-   cd server
-   uv sync
-   cd ../ui
-   uv sync
-   ```
+Open a terminal in this project folder and run:
 
-## Choosing a model
-
-The server asks Groq for the workout plan using one model. The model is set in the `server/.env` file with the `GROQ_MODEL` setting:
-
-```
-GROQ_MODEL="openai/gpt-oss-20b"
+```bash
+cd server
+uv sync
+cd ../ui
+uv sync
 ```
 
-- If `GROQ_MODEL` is missing, the server uses `llama-3.3-70b-versatile`.
-- Use a complete model ID from Groq's model list, such as `llama-3.3-70b-versatile` or `openai/gpt-oss-20b`. A partial ID makes the first Generate fail.
-- After changing the model, stop the server (`Ctrl + C`) and start it again so it picks up the new setting.
+You only do this once.
 
-## Run the server
+## Step 3: Start the server
 
-Open a terminal window and run:
+In the terminal, run:
 
 ```bash
 cd server
 uv run uvicorn app:app --reload
 ```
 
-Leave this window open. The server runs at http://127.0.0.1:8000.
+Keep this terminal open. The server is ready when you see it running at http://127.0.0.1:8000.
 
-## Run the UI
+## Step 4: Start the UI
 
-Open a second terminal window and run:
+Open a second terminal and run:
 
 ```bash
 cd ui
 uv run streamlit run app.py
 ```
 
-Your browser opens the page automatically. If it does not, go to http://localhost:8501.
+Your browser opens the app. If it doesn't, go to http://localhost:8501.
 
-## Using the app
+## Step 5: Make a plan
 
-1. Choose your fitness goal, experience level, and training days per week.
+1. Pick your goal, experience level, and days per week.
 2. Select the equipment you have.
-3. Optionally, describe any injuries or limitations.
+3. Optional: describe any injuries.
 4. Click **Generate plan**.
 
-To stop either part, go to its terminal window and press `Ctrl + C`.
+## Stop the app
+
+Go to each terminal and press `Ctrl + C`.
+
+## Change the AI model (optional)
+
+The default model works without changes. To use another one, add this line to `server/.env`:
+
+```
+GROQ_MODEL=openai/gpt-oss-20b
+```
+
+Use the full model name from Groq's model list. Then restart the server (`Ctrl + C`, then Step 3).
