@@ -37,6 +37,21 @@ Text in the injuries box can change what the model produces, including a refusal
 Create a branch, make the minimal change, and open a PR that references the issue.
 """
 
+issue5 =  """
+Fix this issue in UI folder only:
+Groq errors reach the user as raw text, and empty replies appear as a blank plan or "None". Each failure needs its own friendly message.
+Show failure message on top of the page.
+Create a branch, make the minimal change, and open a PR that references the issue.
+"""
+
+issue6 =  """
+Fix this issue in UI folder only:
+Some leftovers remain, such as the API title, project name and an empty file, and the README doesn't cover choosing a model.
+Create a branch, make the minimal change, and open a PR that references the issue.
+"""
+
+
+
 auto_fixer = create_agent(
     model=llm,
     tools=get_auto_fixer_tools(),
@@ -64,7 +79,7 @@ auto_fixer = create_agent(
 
 if __name__ == "__main__":
     result = auto_fixer.invoke(
-        {"messages": [{"role": "user", "content": issue4}]}
+        {"messages": [{"role": "user", "content": issue5}]}
     )
     print(result["messages"][-1].content)
 

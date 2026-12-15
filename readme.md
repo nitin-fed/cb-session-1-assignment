@@ -29,6 +29,18 @@ The server must be running before you use the UI.
    uv sync
    ```
 
+## Choosing a model
+
+The server asks Groq for the workout plan using one model. The model is set in the `server/.env` file with the `GROQ_MODEL` setting:
+
+```
+GROQ_MODEL="openai/gpt-oss-20b"
+```
+
+- If `GROQ_MODEL` is missing, the server uses `llama-3.3-70b-versatile`.
+- Use a complete model ID from Groq's model list, such as `llama-3.3-70b-versatile` or `openai/gpt-oss-20b`. A partial ID makes the first Generate fail.
+- After changing the model, stop the server (`Ctrl + C`) and start it again so it picks up the new setting.
+
 ## Run the server
 
 Open a terminal window and run:

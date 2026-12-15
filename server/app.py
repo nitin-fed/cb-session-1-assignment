@@ -1,4 +1,4 @@
-mport os
+import os
 from model import Goal, Experience, Equipment
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
@@ -8,7 +8,7 @@ load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
-app = FastAPI(title="Groq Joke API")
+app = FastAPI(title="Workout Plan API")
 
 
 @app.get("/workout-plan")
