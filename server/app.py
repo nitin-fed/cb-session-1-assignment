@@ -1,4 +1,4 @@
-import os
+mport os
 from model import Goal, Experience, Equipment
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
