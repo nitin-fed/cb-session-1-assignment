@@ -42,13 +42,11 @@ def get_workout_plan(
         f"- Fitness goal: {goal.value}\n"
         f"- Experience level: {experience.value}\n"
         f"- Training days per week: exactly {days_per_week} days (no more, no less)\n"
-        f"- Equipment available: strictly limited to [{equipment_text}]. Do not include any exercises requiring equipment outside of this list.\n"
-        f"- Injuries or limitations: {limitations_text}. Strictly avoid any exercises, movements, or stress on these injured or limited body parts.\n\n"
+        f"- Equipment available: strictly limited to [{equipment_text}]. Do not include any exercises requiring equipment outside of this list.\n\n"
         f"For each training day, you must follow a fixed layout including:\n"
         f"1. Warm-ups\n"
         f"2. Exercises with explicit sets, reps, and rest periods\n\n"
-        f"Ensure the plan is comprehensive, structured, and strictly adheres to all constraints.\n"
-        f"Highlight the response area if user enter any injury"
+        f"Ensure the plan is comprehensive, structured, and strictly adheres to all constraints."
     )
 
     try:
